@@ -1,0 +1,185 @@
+.transaction-history {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.transaction-history h2 {
+    color: #2e7d32;
+    margin-bottom: 5px;
+}
+
+.transaction-history .subtitle {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.transaction-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.transaction-header h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.tx-hash {
+    font-size: 0.85em;
+    color: #999;
+    font-family: monospace;
+    margin: 0;
+}
+
+.status-badge {
+    font-size: 0.9em;
+}
+
+.transaction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.detail-row span:first-child {
+    color: #666;
+}
+
+.dispute-reason {
+    background: #fff3e0;
+    padding: 10px;
+    border-radius: 4px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.transaction-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-confirm {
+    flex: 1;
+    padding: 12px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-confirm:hover {
+    background: #45a049;
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 12px;
+    background: #757575;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-cancel:hover {
+    background: #616161;
+}
+
+.btn-dispute {
+    flex: 1;
+    padding: 12px;
+    background: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-dispute:hover {
+    background: #f57c00;
+}
+
+.seller-notice {
+    background: #fff3e0;
+    padding: 12px;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.seller-notice.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.seller-notice p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: #f44336;
+}

@@ -1,0 +1,50 @@
+# Environment variables (contains sensitive credentials)
+.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Data files (may contain user data)
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Build outputs
+dist/
+build/
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (may contain user-uploaded content)
+uploads/
+backend/uploads/
+
+# Test files
+test_*.py
+test_*.js
