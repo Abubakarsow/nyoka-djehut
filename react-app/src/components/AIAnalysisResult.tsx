@@ -4,6 +4,9 @@ interface AIAnalysisResultProps {
     result: {
         status: string;
         confidence: number;
+        explanation?: string;
+        mitigation?: string;
+        prevention?: string;
         recommendation: string;
     };
     imageFile: File | null;
@@ -93,16 +96,42 @@ const AIAnalysisResult: React.FC<AIAnalysisResultProps> = ({ result, imageFile, 
                         <div style={{ fontSize: '1.4em', fontWeight: 'bold', color: '#333' }}>{result.status}</div>
                     </div>
 
-                    {/* Recommendation */}
-                    <div className="recommendation-card" style={{
-                        background: '#f9f9f9',
-                        padding: '15px',
-                        borderRadius: '8px',
-                        border: '1px solid #eee'
-                    }}>
-                        <h4 style={{ margin: '0 0 10px 0', color: '#555', fontSize: '1em' }}>Recommended Action</h4>
-                        <p style={{ margin: 0, lineHeight: '1.5', color: '#444' }}>{result.recommendation}</p>
-                    </div>
+                    {/* Explanation */}
+                    {result.explanation && (
+                        <div className="info-card">
+                            <h4 style={{ margin: '0 0 5px 0', color: '#555', fontSize: '0.95em' }}>🔍 Analysis</h4>
+                            <p style={{ margin: 0, color: '#444', fontSize: '0.95em' }}>{result.explanation}</p>
+                        </div>
+                    )}
+
+                    {/* Mitigation */}
+                    {result.mitigation && (
+                        <div className="info-card" style={{ background: '#fff3e0', padding: '10px', borderRadius: '6px' }}>
+                            <h4 style={{ margin: '0 0 5px 0', color: '#e65100', fontSize: '0.95em' }}>🛠️ Treatment Plan</h4>
+                            <p style={{ margin: 0, color: '#444', fontSize: '0.95em' }}>{result.mitigation}</p>
+                        </div>
+                    )}
+
+                    {/* Prevention */}
+                    {result.prevention && (
+                        <div className="info-card" style={{ background: '#e3f2fd', padding: '10px', borderRadius: '6px' }}>
+                            <h4 style={{ margin: '0 0 5px 0', color: '#1565c0', fontSize: '0.95em' }}>🛡️ Prevention</h4>
+                            <p style={{ margin: 0, color: '#444', fontSize: '0.95em' }}>{result.prevention}</p>
+                        </div>
+                    )}
+
+                    {/* Fallback Recommendation if new fields missing */}
+                    {!result.mitigation && (
+                        <div className="recommendation-card" style={{
+                            background: '#f9f9f9',
+                            padding: '15px',
+                            borderRadius: '8px',
+                            border: '1px solid #eee'
+                        }}>
+                            <h4 style={{ margin: '0 0 10px 0', color: '#555', fontSize: '1em' }}>Recommended Action</h4>
+                            <p style={{ margin: 0, lineHeight: '1.5', color: '#444' }}>{result.recommendation}</p>
+                        </div>
+                    )}
 
                     {/* Action Buttons */}
                     <div style={{ marginTop: 'auto', paddingTop: '10px' }}>

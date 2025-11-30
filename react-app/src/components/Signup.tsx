@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const Signup: React.FC = () => {
@@ -119,7 +119,7 @@ const Signup: React.FC = () => {
                     </form>
 
                     <p className="auth-switch">
-                        Already have an account? <a href="/">Login</a>
+                        Already have an account? <Link to="/login">Login</Link>
                     </p>
                 </>
             ) : (

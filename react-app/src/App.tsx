@@ -1,5 +1,3 @@
-
-import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import './App.css'
 import Dashboard from './components/Dashboard'
@@ -19,55 +17,117 @@ import TransactionHistory from './components/TransactionHistory'
 import FarmManagement from './components/FarmManagement'
 import TraderDashboard from './components/TraderDashboard'
 
+// Protected Route Component
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+// Auth Route Component (redirects to dashboard if already logged in)
+const AuthRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated } = useAuth();
+
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <>{children}</>;
+};
 
 const AppContent: React.FC = () => {
   const { isAuthenticated } = useAuth();
-  const [authView, setAuthView] = useState<'login' | 'signup' | 'forgot'>('login');
-
-  if (isAuthenticated) {
-    return (
-      <Router>
-        <div className="app-container">
-          <Navigation />
-          <main className="main-content">
-            <Routes>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/marketplace" element={<Marketplace />} />
-              <Route path="/list-product" element={<ListProduct />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/transactions" element={<TransactionHistory />} />
-              <Route path="/my-farms" element={<FarmManagement />} />
-              <Route path="/trader-dashboard" element={<TraderDashboard />} />
-              <Route path="/super-admin" element={<RequireSuperAdmin><SuperAdminDashboard /></RequireSuperAdmin>} />
-              <Route path="*" element={<Navigate to="/dashboard" replace />} />
-            </Routes>
-          </main>
-        </div>
-      </Router>
-    );
-  }
 
   return (
     <Router>
-      <div className="app-container auth-mode">
-        <header className="app-header">
-          <h1>Nyoka-Djehut</h1>
-        </header>
-        <main className="auth-main">
+      <div className={`app-container ${!isAuthenticated ? 'auth-mode' : ''}`}>
+        {!isAuthenticated && (
+          <header className="app-header">
+            <h1>Nyoka-Djehut</h1>
+          </header>
+        )}
+
+        {isAuthenticated && <Navigation />}
+
+        <main className={isAuthenticated ? "main-content" : "auth-main"}>
           <Routes>
+            {/* Auth Routes */}
+            <Route path="/login" element={
+              <AuthRoute>
+                <Login />
+              </AuthRoute>
+            } />
+            <Route path="/signup" element={
+              <AuthRoute>
+                <Signup />
+              </AuthRoute>
+            } />
+            <Route path="/forgot-password" element={
+              <AuthRoute>
+                <ForgotPassword />
+              </AuthRoute>
+            } />
             <Route path="/verify" element={<VerifyEmail />} />
+
+            {/* Protected Routes */}
+            <Route path="/dashboard" element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/marketplace" element={
+              <ProtectedRoute>
+                <Marketplace />
+              </ProtectedRoute>
+            } />
+            <Route path="/list-product" element={
+              <ProtectedRoute>
+                <ListProduct />
+              </ProtectedRoute>
+            } />
+            <Route path="/product/:id" element={
+              <ProtectedRoute>
+                <ProductDetail />
+              </ProtectedRoute>
+            } />
+            <Route path="/profile" element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            } />
+            <Route path="/transactions" element={
+              <ProtectedRoute>
+                <TransactionHistory />
+              </ProtectedRoute>
+            } />
+            <Route path="/my-farms" element={
+              <ProtectedRoute>
+                <FarmManagement />
+              </ProtectedRoute>
+            } />
+            <Route path="/trader-dashboard" element={
+              <ProtectedRoute>
+                <TraderDashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/super-admin" element={
+              <ProtectedRoute>
+                <RequireSuperAdmin>
+                  <SuperAdminDashboard />
+                </RequireSuperAdmin>
+              </ProtectedRoute>
+            } />
+
+            {/* Default Route */}
+            <Route path="/" element={
+              isAuthenticated ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />
+            } />
             <Route path="*" element={
-              authView === 'login' ? (
-                <Login
-                  onSwitchToSignup={() => setAuthView('signup')}
-                  onSwitchToForgot={() => setAuthView('forgot')}
-                />
-              ) : authView === 'signup' ? (
-                <Signup onSwitch={() => setAuthView('login')} />
-              ) : (
-                <ForgotPassword onBack={() => setAuthView('login')} />
-              )
+              isAuthenticated ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />
             } />
           </Routes>
         </main>

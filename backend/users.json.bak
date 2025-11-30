@@ -1,0 +1,72 @@
+[
+  {
+    "id": "superadmin001",
+    "name": "Abubakar Sow",
+    "email": "abubakar123@gmail.com",
+    "password": "$2b$10$WWz0ZxKfOQPdTuX4CGixruH1KM5o/BaTayyzWyJbqO0GvRHpdYgSW",
+    "role": "SuperAdmin",
+    "isPrimarySuperAdmin": true,
+    "phone": "+23279056728",
+    "isVerified": true,
+    "createdAt": "2025-11-25T03:00:00.000Z"
+  },
+  {
+    "id": "superadmin002",
+    "name": "Lamarana Sow",
+    "email": "sow163223@gmail.com",
+    "password": "$2b$10$nFwFfAX247mkQ4Z85cyvZ.96p2/avtQMVXI8pUhsU/H1vwrtc.OTW",
+    "role": "SuperAdmin",
+    "isPrimarySuperAdmin": false,
+    "phone": "+23231449658",
+    "isVerified": true,
+    "createdAt": "2025-11-25T03:01:00.000Z"
+  },
+  {
+    "id": "1764091574635",
+    "name": "Abubakar Sow",
+    "email": "abubakarsow222@gmail.com",
+    "password": "$2b$10$EbDgW6knla3pkghQk.sil.acDdwUIH1TRW1g87gYfenblGIKCgBIW",
+    "role": "Trader",
+    "isVerified": true,
+    "createdAt": "2025-11-25T17:26:14.635Z",
+    "phone": ""
+  },
+  {
+    "id": "1764100141297",
+    "name": "Mohamed",
+    "email": "jallohmohamed159@gmail.com",
+    "password": "$2b$10$NJgiMLvYM6YsQqG7CFsfKuateVktAMtVE53v8mFvdgmAxm7aN0UmG",
+    "role": "Farmer",
+    "isVerified": true,
+    "createdAt": "2025-11-25T19:49:01.297Z"
+  },
+  {
+    "id": "1764162667160",
+    "name": "Abubakar",
+    "email": "abubakarsow111@gmail.com",
+    "password": "$2b$10$e.60aiGgDWeEdhH1qvvX3.5ufP1WVHdF0EhS7bxpe7iiBNLnGWRPW",
+    "role": "Farmer",
+    "isVerified": true,
+    "createdAt": "2025-11-26T13:11:07.160Z"
+  },
+  {
+    "id": "1764360341095",
+    "name": "Chrispin",
+    "email": "thomaschrispin168@gmail.com",
+    "password": "$2b$10$ITk8.jMHPs1Dd2NXDbyj6OLZCNE14WSu3U5J9EuJH5LoKtDKs8wEW",
+    "role": "Trader",
+    "isVerified": true,
+    "createdAt": "2025-11-28T20:05:41.095Z",
+    "phone": ""
+  },
+  {
+    "id": "1764451426145",
+    "name": "Davelans",
+    "email": "dave01@gmail.com",
+    "password": "$2b$10$wi2nmxh0HWpBQA7fEFllUumZVlRiZqI.3Li5qWN6Cb1KWqrFx.XpG",
+    "role": "Trader",
+    "isVerified": true,
+    "createdAt": "2025-11-29T21:23:46.145Z",
+    "phone": ""
+  }
+]

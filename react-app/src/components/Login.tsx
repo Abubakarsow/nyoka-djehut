@@ -1,13 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-interface LoginProps {
-    onSwitchToSignup: () => void;
-    onSwitchToForgot: () => void;
-}
-
-const Login: React.FC<LoginProps> = ({ onSwitchToSignup, onSwitchToForgot }) => {
+const Login: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -67,9 +63,9 @@ const Login: React.FC<LoginProps> = ({ onSwitchToSignup, onSwitchToForgot }) => 
                 <button type="submit" className="action-btn">Login</button>
             </form>
             <p style={{ textAlign: 'center', marginTop: '1rem' }}>
-                <span onClick={onSwitchToForgot} className="link">Forgot Password?</span>
+                <Link to="/forgot-password" className="link">Forgot Password?</Link>
             </p>
-            <p>Don't have an account? <span onClick={onSwitchToSignup} className="link">Sign Up</span></p>
+            <p>Don't have an account? <Link to="/signup" className="link">Sign Up</Link></p>
         </div>
     );
 };

@@ -860,22 +860,27 @@ app.post('/api/analyze', upload.single('image'), async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ error: 'No image uploaded' });
 
+    const axios = require('axios');
     const formData = new FormData();
     formData.append('image', fs.createReadStream(req.file.path));
 
-    const response = await fetch('http://localhost:5001/analyze', {
-      method: 'POST',
-      body: formData
+    const response = await axios.post('http://localhost:5001/analyze', formData, {
+      headers: {
+        ...formData.getHeaders()
+      }
     });
 
-    const data = await response.json();
+    const data = response.data;
 
     // Cleanup uploaded file
     fs.unlinkSync(req.file.path);
 
     res.json(data);
   } catch (error) {
-    console.error('Analysis error:', error);
+    console.error('Analysis error:', error.message);
+    if (req.file && fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
     res.status(500).json({ error: 'Error analyzing image' });
   }
 });

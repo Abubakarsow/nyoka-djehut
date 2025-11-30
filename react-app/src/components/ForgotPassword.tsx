@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Link, useNavigate } from 'react-router-dom';
 
-interface ForgotPasswordProps {
-    onBack: () => void;
-}
-
-const ForgotPassword: React.FC<ForgotPasswordProps> = ({ onBack }) => {
+const ForgotPassword: React.FC = () => {
+    const navigate = useNavigate();
     const [step, setStep] = useState<'email' | 'reset'>('email');
     const [email, setEmail] = useState('');
     const [userId, setUserId] = useState('');
@@ -55,7 +53,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = ({ onBack }) => {
             });
             setMessage(res.data.message);
             setTimeout(() => {
-                onBack();
+                navigate('/login');
             }, 2000);
         } catch (err: any) {
             setError(err.response?.data?.error || 'Failed to reset password');
@@ -86,7 +84,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = ({ onBack }) => {
                         <button type="submit" className="action-btn">Send Reset Code</button>
                     </form>
                     <p style={{ textAlign: 'center', marginTop: '1rem' }}>
-                        <span onClick={onBack} className="link">Back to Login</span>
+                        <Link to="/login" className="link">Back to Login</Link>
                     </p>
                 </>
             ) : (
@@ -171,7 +169,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = ({ onBack }) => {
                         <button type="submit" className="action-btn">Reset Password</button>
                     </form>
                     <p style={{ textAlign: 'center', marginTop: '1rem' }}>
-                        <span onClick={onBack} className="link">Back to Login</span>
+                        <Link to="/login" className="link">Back to Login</Link>
                     </p>
                 </>
             )}
